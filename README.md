@@ -32,7 +32,7 @@
 ```bash
 cd ~ && git clone https://github.com/yasuyuki-nogami/Jissen_8th_handson.git
 cd Jissen_8th_handson
-bash setup_wsl.sh    # Raspberry Pi なら bash setup_pi.sh
+bash setup_pi.sh    # WSL なら bash setup_wsl.sh
 ```
 
 setup は、tcpdump・wireguard-tools などのインストール、`files/` の `~/security-lab/files` へのコピー（CRLF の除去も含む）、
