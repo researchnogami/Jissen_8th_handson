@@ -14,7 +14,9 @@
 ├── 04_SSHトンネル応用.md
 ├── 04_1_SSHトンネル応用_AWS版.md … 4時間目の AWS 版（local ― AWS ― Raspberry Pi）
 ├── 05_VPNの考え方.md
+├── 05_1_VPNの考え方_AWS版.md … 5時間目の AWS 版（鍵と設定ファイルを用意する）
 ├── 06_WireGuardデモ.md
+├── 06_1_WireGuardデモ_AWS版.md … 6時間目の AWS 版（local ― AWS ― Raspberry Pi をVPNでつなぐ）
 ├── setup_wsl.sh            … 準備スクリプト（WSL の Ubuntu 用）
 ├── setup_pi.sh             … 準備スクリプト（Raspberry Pi OS 用）
 └── files/
