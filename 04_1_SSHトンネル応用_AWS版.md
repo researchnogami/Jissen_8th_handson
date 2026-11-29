@@ -16,12 +16,12 @@ local --SSH(22)--> AWS（踏み台） <--SSH(22)-- Pi ----> 管理画面  ← �
 
 | 使うもの | 値 |
 |---|---|
-| 踏み台（AWS）のIPアドレス | `77.114.22.49` |
+| 踏み台（AWS）のIPアドレス | 講師から伝えられたIPアドレス（以下 `<踏み台のIP>` と書く） |
 | ユーザー名 | 配布されたラベルの `jissenNN`（NN は自分の番号。例：`jissen07`） |
 | パスワード | 配布されたラベルの `PW` |
 | 自分のポート | `90NN`（例：7番なら `9007`、12番なら `9012`） |
 
-以下、`jissenNN` と `90NN` は**自分の番号に読み替えて**ください。
+以下、`<踏み台のIP>` は講師から伝えられたIPアドレスに、`jissenNN` と `90NN` は**自分の番号に読み替えて**ください。
 各コマンドの前の【local】【Pi】【AWS】は、**どのマシンで打つか**を表します。
 ssh を実行するたびにパスワードを聞かれるので、ラベルのパスワードを入力します（入力中の文字は表示されません）。
 
@@ -32,7 +32,7 @@ ssh を実行するたびにパスワードを聞かれるので、ラベルの�
 local と Pi の**両方**で実行します。
 
 ```bash
-ssh jissenNN@77.114.22.49 hostname
+ssh jissenNN@<踏み台のIP> hostname
 ```
 
 初回は `Are you sure you want to continue connecting (yes/no/[fingerprint])?` と聞かれるので、`yes` と入力します。
@@ -59,7 +59,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## Step 2. 【Pi・ターミナル2】トンネルA：Pi から踏み台へ（-R）
 
 ```bash
-ssh -N -R 90NN:127.0.0.1:8000 jissenNN@77.114.22.49
+ssh -N -R 90NN:127.0.0.1:8000 jissenNN@<踏み台のIP>
 # （パスワードを入力。何も表示されず待ち状態になれば正常。張りっぱなしにする）
 ```
 
@@ -77,7 +77,7 @@ ssh -N -R 90NN:127.0.0.1:8000 jissenNN@77.114.22.49
 踏み台の `90NN` 番を、外から直接叩きます。
 
 ```bash
-curl --max-time 5 http://77.114.22.49:90NN/
+curl --max-time 5 http://<踏み台のIP>:90NN/
 ```
 
 ✅ 確認: `curl: (28) Connection timed out ...` または `curl: (7) Failed to connect ...`
@@ -88,7 +88,7 @@ curl --max-time 5 http://77.114.22.49:90NN/
 ## Step 4. 【local・ターミナル1】トンネルB：local から踏み台へ（-L）
 
 ```bash
-ssh -N -L 8080:127.0.0.1:90NN jissenNN@77.114.22.49
+ssh -N -L 8080:127.0.0.1:90NN jissenNN@<踏み台のIP>
 # （パスワードを入力。張りっぱなしにする）
 ```
 
@@ -116,7 +116,7 @@ Pi のターミナル1に `"GET / HTTP/1.1" 200` の行が増えていること�
 【local・ターミナル3】踏み台にログインします。
 
 ```bash
-ssh jissenNN@77.114.22.49
+ssh jissenNN@<踏み台のIP>
 ```
 
 ここから先の tcpdump は、踏み台の上で打ちます。`sudo` のパスワードは、ログインと同じパスワードです。
