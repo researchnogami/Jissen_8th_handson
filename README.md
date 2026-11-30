@@ -17,6 +17,7 @@
 ├── 05_1_VPNの考え方_AWS版.md … 5時間目の AWS 版（鍵と設定ファイルを用意する）
 ├── 06_WireGuardデモ.md
 ├── 06_1_WireGuardデモ_AWS版.md … 6時間目の AWS 版（local ― AWS ― Raspberry Pi をVPNでつなぐ）
+├── 06_2_WireGuardデモ_3台版.md … 6時間目の 3台版（直接届かない2台を server 経由でつなぐ）
 ├── setup_wsl.sh            … 準備スクリプト（WSL の Ubuntu 用）
 ├── setup_pi.sh             … 準備スクリプト（Raspberry Pi OS 用）
 └── files/
@@ -25,7 +26,11 @@
         ├── setup-keys.sh       … 鍵生成と設定ファイル作成（初回1回）
         ├── server/             … サーバー側 wg0.conf（setup-keys.shが生成）
         ├── client/             … クライアント側 wg0.conf（同上）
-        └── internal/index.html … VPN内側のWebコンテンツ
+        ├── internal/index.html … VPN内側のWebコンテンツ
+        ├── docker-compose.3node.yml … 3台版の差分（docker-compose.yml に重ねる）
+        ├── add-client2.sh      … 3台版の client2 の鍵と設定ファイル作成
+        ├── client2/            … client2 側 wg0.conf（add-client2.shが生成）
+        └── internal2/index.html … client2 のWebコンテンツ
 ```
 
 ## 準備（setup スクリプト）

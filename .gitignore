@@ -1,2 +1,4 @@
 files/wireguard/server/wg0.conf
 files/wireguard/client/wg0.conf
+files/wireguard/client2/wg0.conf
+files/wireguard/client2/publickey

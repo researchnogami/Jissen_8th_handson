@@ -1,0 +1,38 @@
+# 6_2（3台版）の差分だけを書いたファイル。docker-compose.yml に重ねて使う
+#   export COMPOSE_FILE=docker-compose.yml:docker-compose.3node.yml
+# 事前に bash setup-keys.sh と bash add-client2.sh を実行しておくこと。
+services:
+  # server: 2つ目の外側ネットワークにも接続し、IPパケットの転送を有効にする
+  wg-server:
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    networks:
+      outside2:
+        ipv4_address: 10.30.0.20
+
+  # client2: 追加する1台。wg-client とは別のネットワークにいる
+  wg-client2:
+    image: ubuntu:24.04
+    container_name: wg-client2
+    cap_add:
+      - NET_ADMIN
+    networks:
+      outside2:
+        ipv4_address: 10.30.0.10
+    volumes:
+      - ./client2:/etc/wireguard
+      - ./internal2:/var/www/internal:ro
+    command: >
+      bash -c "apt-get update -qq &&
+      apt-get install -y -qq wireguard-tools iproute2 iputils-ping tcpdump curl python3 >/dev/null &&
+      sed -i 's/\\r$$//' /etc/wireguard/wg0.conf &&
+      echo 'wg-client2 ready' &&
+      cd /var/www/internal &&
+      exec python3 -m http.server 8000"
+
+networks:
+  outside2:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.30.0.0/24
